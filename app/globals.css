@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Fontes (injetadas via next/font no layout) */
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-dm-sans);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Paleta — Noite de Couro */
+  --color-ink: #0e0804; /* fundo principal */
+  --color-ink-deep: #080503;
+  --color-ink-deeper: #060402;
+  --color-ink-night: #0a0703;
+  --color-card: #141008;
+  --color-announce: #1a1008;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-cream: #f5ede0; /* texto claro */
+  --color-gold: #c9a84c; /* acento */
+
+  --color-taupe: #a89070;
+  --color-taupe-2: #8a7060;
+  --color-taupe-3: #7a6050;
+  --color-mocha: #5a4030;
+  --color-mocha-2: #4a3828;
+  --color-mocha-3: #4a2e18;
+  --color-cocoa: #3a2818;
+  --color-cocoa-2: #2e2018;
+
+  /* Tons do hachurado (placeholders de imagem) */
+  --color-hatch-a: #231506;
+  --color-hatch-b: #1a1008;
+  --color-hatch-c: #2e1c0a;
+  --color-hatch-d: #211408;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Campos de formulário (login / registro) */
+input::placeholder {
+  color: rgba(245, 237, 224, 0.18);
+}
+input:focus {
+  outline: none;
+  border-bottom-color: rgba(201, 168, 76, 0.7) !important;
+}
+input {
+  color-scheme: dark;
 }
